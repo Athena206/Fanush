@@ -2,14 +2,7 @@
 (function () {
   'use strict';
   function rand(a, b) { return a + Math.random() * (b - a); }
-  var cue = null;
-  function showCue() {
-    if (cue || !document.body) return;
-    cue = document.createElement('div'); cue.className = 'music-cue'; cue.textContent = '\u266a tap anywhere to begin the music';
-    document.body.appendChild(cue);
-  }
-  function hideCue() { if (cue) { cue.remove(); cue = null; } }
-  /* ---------- Ambient sound: flowing water + calm music (Web Audio, no files) ---------- */
+  /* ---------- Ambient piano music (Web Audio, no files) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext;
   var ctx = null, master = null, soundOn = false, started = false;
 
@@ -63,28 +56,31 @@
     if (!AC) return;
     if (!ctx) {
       ctx = new AC(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-      ctx.onstatechange = function () { if (ctx.state === 'running') hideCue(); };
       buildMusic();
     }
     if (ctx.state === 'suspended') ctx.resume();
     if (!started) { started = true; soundOn = true; master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.6); }
-    if (ctx.state === 'running') hideCue();
   }
   // Browsers block audio until the visitor interacts, so try now, then start on the first tap/click/key.
   function armAutoStart() {
-    var events = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
-    function go() {
+    var events = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'];
+    function disarm() {
       events.forEach(function (e) { window.removeEventListener(e, go, true); });
+    }
+    function go() {
       startSound();
+      if (ctx && ctx.state === 'running') disarm();
     }
     events.forEach(function (e) { window.addEventListener(e, go, true); });
-    try { startSound(); if (ctx && ctx.state === 'running') { events.forEach(function (e) { window.removeEventListener(e, go, true); }); } } catch (err) {}
+    try {
+      startSound();
+      if (ctx) {
+        ctx.onstatechange = function () { if (ctx.state === 'running') disarm(); };
+        if (ctx.state === 'running') disarm();
+      }
+    } catch (err) {}
   }
 
-
-
-  // If the browser blocked autoplay, show a gentle cue until the first tap.
-  document.addEventListener('DOMContentLoaded', function () { if (!ctx || ctx.state !== 'running') showCue(); });
   armAutoStart();
 })();
 

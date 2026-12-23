@@ -95,22 +95,52 @@ body::after { /* soft vignette */
 .scene { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .river {
   position: absolute; left: 0; right: 0;
-  bottom: var(--bank);
-  height: var(--river);
+  bottom: calc(var(--bank) - 10px);
+  height: calc(var(--river) + 28px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 90% at 50% 0%, rgba(255, 160, 60, 0.18), transparent 75%),
-    linear-gradient(to bottom, #050a1c, #08112b 60%, #0d1938);
+}
+.wave {
+  position: absolute;
+  left: 0; top: 0;
+  width: 200%; height: 100%;
+  will-change: transform;
+}
+.wave-back  { animation: waveDrift 26s linear infinite; }
+.wave-mid   { animation: waveDriftReverse 19s linear infinite; }
+.wave-front { animation: waveDrift 14s linear infinite; }
+@keyframes waveDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes waveDriftReverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.river-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 52% 48% at 50% 60%, rgba(255, 160, 60, 0.16), transparent 70%);
+}
+.ripples {
+  position: absolute;
+  left: 0; right: 0;
+  top: 28%; bottom: 10%;
 }
 .ripple {
-  position: absolute; height: 1.5px; border-radius: 2px;
-  background: rgba(255, 226, 170, 0.45);
+  position: absolute;
+  height: 10px;
+  overflow: visible;
   opacity: 0;
   animation: ripple ease-in-out infinite;
 }
+.ripple path {
+  fill: none;
+  stroke: rgba(255, 224, 165, 0.45);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
 @keyframes ripple {
-  0%, 100% { opacity: 0; transform: translateX(-14px); }
-  50% { opacity: 0.9; transform: translateX(14px); }
+  0%, 100% { opacity: 0; transform: translateX(-16px) scaleY(0.85); }
+  50% { opacity: 0.85; transform: translateX(16px) scaleY(1.15); }
 }
 .farbank {
   position: absolute; left: 0; right: 0;
@@ -132,16 +162,13 @@ body::after { /* soft vignette */
 .bank {
   position: absolute; left: 0; right: 0; bottom: 0;
   height: var(--bank);
-  background: linear-gradient(to bottom, #0f1730, #070b1a 40%);
-  box-shadow: 0 -3px 18px rgba(255, 150, 50, 0.12);
+  background: linear-gradient(to bottom, #060a18, #03050d 65%);
 }
-.ledge {
-  position: absolute; left: 50%;
-  bottom: calc(var(--bank) - 6px);
-  width: 200px; height: 10px;
-  transform: translateX(-50%);
-  border-radius: 4px;
-  background: linear-gradient(#262f55, #121a38);
+.shore {
+  position: absolute;
+  left: 0; top: -22px;
+  width: 100%; height: 24px;
+  display: block;
 }
 
 .tree { position: absolute; bottom: calc(var(--bank) - 8px); height: clamp(210px, 40vh, 380px); width: auto; }
@@ -486,7 +513,7 @@ body::after { /* soft vignette */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .badge, .aurora, .flake, .bar button, .lantern-body, .canopy, .crown, .fl, .steam i, .ripple { animation: none; }
+  .star, .badge, .aurora, .flake, .bar button, .lantern-body, .canopy, .crown, .fl, .steam i, .ripple, .wave { animation: none; }
 }
 
 /* ---------- Gentle how-to hint above the input bar ---------- */
@@ -508,21 +535,6 @@ body::after { /* soft vignette */
 }
 .hint i { font-style: normal; font-size: 0.7em; margin: 0 0.5em; color: rgba(255, 170, 80, 0.7); }
 @media (max-width: 600px) { .hint { bottom: calc(10px + 124px + 10px + env(safe-area-inset-bottom)); } }
-
-/* ---------- Gentle cue shown only if the browser blocks autoplay ---------- */
-.music-cue {
-  position: fixed; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 8; pointer-events: none;
-  padding: 8px 18px; border-radius: 999px;
-  font-family: var(--font-display); font-style: italic; font-size: 1.05rem;
-  color: rgba(255, 223, 158, 0.85);
-  background: rgba(10, 14, 32, 0.45);
-  border: 1px solid rgba(255, 170, 80, 0.25);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  animation: cuePulse 2.4s ease-in-out infinite;
-}
-@keyframes cuePulse { 50% { opacity: 0.55; } }
 
 /* ---------- Compact mobile layout ---------- */
 @media (max-width: 600px) {

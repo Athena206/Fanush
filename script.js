@@ -62,20 +62,26 @@
     box.appendChild(frag);
   }
 
-  // Shimmering ripples on the river
+  // Wavy shimmering ripples on the river
   function createRipples() {
-    var river = $('river'), frag = document.createDocumentFragment();
-    for (var i = 0; i < 8; i++) {
-      var r = document.createElement('div');
-      r.className = 'ripple';
-      r.style.left = rand(0, 95) + '%';
-      r.style.top = rand(8, 94) + '%';
-      r.style.width = rand(20, 90).toFixed(0) + 'px';
-      r.style.animationDuration = rand(4, 8).toFixed(1) + 's';
-      r.style.animationDelay = '-' + rand(0, 8).toFixed(1) + 's';
-      frag.appendChild(r);
+    var box = $('ripples') || $('river'), frag = document.createDocumentFragment();
+    var ns = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 10; i++) {
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'ripple');
+      svg.setAttribute('viewBox', '0 0 100 12');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M2 6 Q 14 1.5, 26 6 T 50 6 T 74 6 T 98 6');
+      svg.appendChild(p);
+      svg.style.left = rand(2, 88) + '%';
+      svg.style.top = rand(10, 88) + '%';
+      svg.style.width = rand(46, 115).toFixed(0) + 'px';
+      svg.style.animationDuration = rand(4.5, 8.5).toFixed(1) + 's';
+      svg.style.animationDelay = '-' + rand(0, 8).toFixed(1) + 's';
+      frag.appendChild(svg);
     }
-    river.appendChild(frag);
+    box.appendChild(frag);
   }
 
   function shootingStar() {
