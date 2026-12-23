@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winter Sky 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+
+  <header class="header">
+    <h1>Winter Sky 2027</h1>
+  </header>
+
+  <div id="sky"></div>
+
+  <form class="bar" id="wishForm" autocomplete="off">
+    <input type="text" id="wishInput" placeholder="Write your wish…" maxlength="80" required aria-label="Your wish">
+    <input type="text" id="nameInput" placeholder="Name (optional)" maxlength="20" aria-label="Name or initials">
+    <button type="submit">Release Lantern</button>
+  </form>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalWish">
+      <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+      <div class="modal-icon">🏮</div>
+      <p class="modal-wish" id="modalWish"></p>
+      <p class="modal-name" id="modalName"></p>
+      <p class="modal-time" id="modalTime"></p>
+    </div>
+  </div>
+
+  <!-- Firebase Web SDK (compat build via CDN, no npm needed) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
