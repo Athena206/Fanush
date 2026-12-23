@@ -214,7 +214,7 @@
     el.className = 'lantern';
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', 'Open a wish lantern');
+    el.setAttribute('aria-label', 'Open a wish Fanush');
     el.style.left = wish.xPos + '%';
     el.style.setProperty('--dur', rand(20, 35).toFixed(1) + 's');
     el.style.setProperty('--sway', rand(3.5, 7).toFixed(1) + 's');
