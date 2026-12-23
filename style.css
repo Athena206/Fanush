@@ -508,3 +508,35 @@ body::after { /* soft vignette */
 }
 .hint i { font-style: normal; font-size: 0.7em; margin: 0 0.5em; color: rgba(255, 170, 80, 0.7); }
 @media (max-width: 600px) { .hint { bottom: calc(10px + 124px + 10px + env(safe-area-inset-bottom)); } }
+
+/* ---------- Gentle cue shown only if the browser blocks autoplay ---------- */
+.music-cue {
+  position: fixed; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8; pointer-events: none;
+  padding: 8px 18px; border-radius: 999px;
+  font-family: var(--font-display); font-style: italic; font-size: 1.05rem;
+  color: rgba(255, 223, 158, 0.85);
+  background: rgba(10, 14, 32, 0.45);
+  border: 1px solid rgba(255, 170, 80, 0.25);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: cuePulse 2.4s ease-in-out infinite;
+}
+@keyframes cuePulse { 50% { opacity: 0.55; } }
+
+/* ---------- Compact mobile layout ---------- */
+@media (max-width: 600px) {
+  :root { --bank: calc(122px + env(safe-area-inset-bottom)); }
+  .bar {
+    width: min(340px, calc(100% - 28px));
+    gap: 6px; padding: 8px;
+    border-radius: 16px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .bar input { padding: 9px 12px; border-radius: 11px; font-size: 16px; }
+  .bar button { padding: 9px 12px; font-size: 0.88rem; border-radius: 11px; }
+  #nameInput { flex: 1 1 0; min-width: 0; }
+  .bar button { flex: 1.1 1 0; }
+  .hint { font-size: 0.82rem; line-height: 1.35; width: min(320px, calc(100% - 32px)); bottom: calc(10px + 100px + 8px + env(safe-area-inset-bottom)); }
+  #toast { bottom: calc(var(--bank) + 70px); }
+}
