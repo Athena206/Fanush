@@ -1,37 +1,59 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Winter Sky 2027</title>
+  <meta name="theme-color" content="#050814">
+  <title>Manifest 2027 · Release a Wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"></div>
   <div id="stars" aria-hidden="true"></div>
+  <div class="moon" id="moon" title="Drag me" aria-hidden="true"></div>
+  
+
+  <!-- Kolkata riverside scene: far bank + Howrah Bridge, river, near bank, trees, two bhar of chai -->
+  <div class="scene" aria-hidden="true">
+    <div class="river" id="river"></div>
+    <div class="bank"></div>
+    <div class="ledge"></div>
+
+  </div>
 
   <header class="header">
-    <h1>Winter Sky 2027</h1>
+    <h1>Manifest <span>2027</span></h1>
+    <p class="tagline" id="tagline">Hold the wish gently. The universe is listening.</p>
   </header>
 
-  <div id="sky"></div>
 
+  <div id="sky"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <p class="hint" id="hint">Write your wish <i>✦</i> release a lantern <i>✦</i> tap any glowing lantern to read its wish</p>
   <form class="bar" id="wishForm" autocomplete="off">
-    <input type="text" id="wishInput" placeholder="Write your wish…" maxlength="80" required aria-label="Your wish">
-    <input type="text" id="nameInput" placeholder="Name (optional)" maxlength="20" aria-label="Name or initials">
-    <button type="submit">Release Lantern</button>
+    <input type="text" id="wishInput" placeholder="I wish for…" maxlength="80" required aria-label="Your wish">
+    <input type="text" id="nameInput" placeholder="Name / initials" maxlength="20" aria-label="Name or initials">
+    <button type="submit"><span>Release Lantern</span></button>
   </form>
 
   <div class="overlay" id="overlay" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalWish">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalWish">
       <button class="close" id="closeBtn" aria-label="Close">&times;</button>
-      <div class="modal-icon">🏮</div>
+      <div class="mini-lantern" aria-hidden="true"></div>
+      <p class="modal-label">A wish floating in the sky</p>
       <p class="modal-wish" id="modalWish"></p>
       <p class="modal-name" id="modalName"></p>
       <p class="modal-time" id="modalTime"></p>
     </div>
   </div>
 
-  <!-- Firebase Web SDK (compat build via CDN, no npm needed) -->
+  <!-- Motion (motion.dev) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.js"></script>
+  <!-- Firebase Web SDK (compat build via CDN) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="script.js"></script>
